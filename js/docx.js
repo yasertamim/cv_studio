@@ -244,7 +244,7 @@ async function buildDocx(d, projectData) {
       let sub = it[k2] || '';
       if (it.city) sub = sub ? `${sub} · ${it.city}` : it.city;
       if (sub) {
-        P(W, urlK2 && looksLikeUrl(sub) && !it.city ? HL(sub, toUrl(sub), { size: 9.5, bold: true, color: A, underline: true })
+        P(W, urlK2 && looksLikeUrl(sub) && !it.city ? HL(sub, toUrl(sub), { size: 9.5, bold: true, color: A })
           : R(sub, { size: 9.5, bold: true, color: muted }), { keepNext: true, after: 3 });
       }
       splitDescription(it[desc]).forEach((l) => {
