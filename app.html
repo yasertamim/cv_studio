@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV Studio – Free CV Maker Editor</title>
+  <meta name="description" content="Create your CV with live preview and download it as PDF or Word. Free, no sign-up.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+
+<div class="app">
+  <!-- ============ left navigation -->
+  <nav class="nav" id="nav">
+    <a class="brand" href="index.html" title="Home" style="text-decoration:none">
+      <img src="assets/logo.svg" alt="CV Studio logo">
+      <div><b>CV Studio</b><span data-i18n="tagline"></span></div>
+    </a>
+
+    <button class="nav-btn" data-page="personal"><span class="ico">👤</span><span data-i18n="nav_personal"></span></button>
+    <button class="nav-btn" data-page="summary"><span class="ico">📝</span><span data-i18n="nav_summary"></span></button>
+    <button class="nav-btn" data-page="experience"><span class="ico">💼</span><span data-i18n="nav_experience"></span></button>
+    <button class="nav-btn" data-page="projects"><span class="ico">🚀</span><span data-i18n="nav_projects"></span></button>
+    <button class="nav-btn" data-page="education"><span class="ico">🎓</span><span data-i18n="nav_education"></span></button>
+    <button class="nav-btn" data-page="certificates"><span class="ico">🏅</span><span data-i18n="nav_certificates"></span></button>
+    <button class="nav-btn" data-page="skills"><span class="ico">⚡</span><span data-i18n="nav_skills"></span></button>
+    <button class="nav-btn" data-page="references"><span class="ico">🤝</span><span data-i18n="nav_references"></span></button>
+    <button class="nav-btn" data-page="templates"><span class="ico">🎨</span><span data-i18n="nav_templates"></span></button>
+
+    <h4 data-i18n="accent"></h4>
+    <div class="swatches" id="swatches"></div>
+
+    <h4 data-i18n="app_language"></h4>
+    <div class="seg" id="segApp"><button data-v="en">English</button><button data-v="no">Norsk</button></div>
+
+    <h4 data-i18n="cv_language"></h4>
+    <div class="seg" id="segCv"><button data-v="en">English</button><button data-v="no">Norsk</button></div>
+
+    <div class="switch-row" style="margin-top:14px">
+      <span data-i18n="dark_mode"></span>
+      <button class="switch" id="darkSwitch" aria-label="Dark mode"></button>
+    </div>
+
+    <div class="nav-spacer"></div>
+    <button class="act primary" id="btnPdf">⬇ <span data-i18n="export_pdf"></span></button>
+    <button class="act primary" id="btnDocx">⬇ <span data-i18n="export_word"></span></button>
+    <button class="act" id="btnImport">⬆ <span data-i18n="import_cv"></span></button>
+    <button class="act" id="btnDraft">💾 <span data-i18n="save_draft"></span></button>
+    <button class="act danger" id="btnNew">✚ <span data-i18n="new_cv"></span></button>
+  </nav>
+
+  <!-- ============ editor -->
+  <main class="editor">
+
+    <section class="page" id="pg-personal">
+      <div class="page-head"><h1 data-i18n="p_personal_t"></h1><p data-i18n="p_personal_s"></p></div>
+
+      <div class="card photo-box">
+        <div class="photo-prev shape-circle" id="photoPrev"><span data-i18n="no_photo"></span></div>
+        <div class="photo-actions">
+          <div class="row">
+            <button class="btn solid" id="btnPhoto" data-i18n="upload_photo"></button>
+            <button class="btn" id="btnCrop" data-i18n="adjust_crop"></button>
+            <button class="btn x" id="btnRemovePhoto" data-i18n="remove"></button>
+          </div>
+          <div>
+            <div class="lbl-s" style="margin-bottom:5px" data-i18n="photo_shape"></div>
+            <div class="seg" id="segShape">
+              <button data-v="Circle" data-i18n="shape_circle"></button>
+              <button data-v="Rounded" data-i18n="shape_rounded"></button>
+              <button data-v="Square" data-i18n="shape_square"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid2">
+          <div class="field"><label data-i18n="f_name"></label><input type="text" data-k="name" autocomplete="off"></div>
+          <div class="field"><label data-i18n="f_title"></label><input type="text" data-k="title" autocomplete="off"></div>
+          <div class="field"><label data-i18n="f_email"></label><input type="email" data-k="email" autocomplete="off"></div>
+          <div class="field"><label data-i18n="f_phone"></label><input type="tel" data-k="phone" autocomplete="off"></div>
+        </div>
+        <div class="field"><label data-i18n="f_location"></label><input type="text" data-k="location" autocomplete="off"></div>
+      </div>
+
+      <div class="card">
+        <div class="lbl-s" style="margin-bottom:8px" data-i18n="f_links"></div>
+        <div class="link-row">
+          <input type="text" id="linkLabel" data-i18n-ph="ph_link_label">
+          <input type="text" id="linkUrl" data-i18n-ph="ph_link_url">
+          <button class="btn solid" id="linkAdd" data-i18n="add_link"></button>
+        </div>
+        <div class="link-list" id="list-links"></div>
+      </div>
+    </section>
+
+    <section class="page" id="pg-summary">
+      <div class="page-head"><h1 data-i18n="p_summary_t"></h1><p data-i18n="p_summary_s"></p></div>
+      <div class="card"><textarea data-k="summary" style="min-height:190px"></textarea></div>
+    </section>
+
+    <section class="page" id="pg-experience">
+      <div class="page-head"><h1 data-i18n="p_experience_t"></h1><p data-i18n="p_experience_s"></p></div>
+      <div id="list-experience"></div>
+      <button class="btn add" data-add="experience" data-i18n="add_position"></button>
+    </section>
+
+    <section class="page" id="pg-projects">
+      <div class="page-head"><h1 data-i18n="p_projects_t"></h1><p data-i18n="p_projects_s"></p></div>
+      <div id="list-projects"></div>
+      <button class="btn add" data-add="projects" data-i18n="add_project"></button>
+    </section>
+
+    <section class="page" id="pg-education">
+      <div class="page-head"><h1 data-i18n="p_education_t"></h1><p data-i18n="p_education_s"></p></div>
+      <div id="list-education"></div>
+      <button class="btn add" data-add="education" data-i18n="add_education"></button>
+    </section>
+
+    <section class="page" id="pg-certificates">
+      <div class="page-head"><h1 data-i18n="p_certificates_t"></h1><p data-i18n="p_certificates_s"></p></div>
+      <div id="list-certificates"></div>
+      <button class="btn add" data-add="certificates" data-i18n="add_cert"></button>
+    </section>
+
+    <section class="page" id="pg-skills">
+      <div class="page-head"><h1 data-i18n="p_skills_t"></h1><p data-i18n="p_skills_s"></p></div>
+      <div class="card">
+        <div class="lbl-s" style="margin-bottom:8px" data-i18n="f_skills"></div>
+        <div class="compact-add"><input type="text" data-compact-input="skills" data-i18n-ph="ph_skill"><button class="btn solid" data-compact-add="skills" data-i18n="add_skill"></button></div>
+        <div class="chips" id="list-skills"></div>
+      </div>
+      <div class="card">
+        <div class="lbl-s" style="margin-bottom:8px" data-i18n="f_languages"></div>
+        <div class="compact-add"><input type="text" data-compact-input="languages" data-i18n-ph="ph_language"><button class="btn solid" data-compact-add="languages" data-i18n="add_language"></button></div>
+        <div class="chips" id="list-languages"></div>
+      </div>
+      <div class="card">
+        <div class="lbl-s" style="margin-bottom:8px" data-i18n="f_interests"></div>
+        <div class="compact-add"><input type="text" data-compact-input="interests" data-i18n-ph="ph_interest"><button class="btn solid" data-compact-add="interests" data-i18n="add_interest"></button></div>
+        <div class="chips" id="list-interests"></div>
+      </div>
+    </section>
+
+    <section class="page" id="pg-references">
+      <div class="page-head"><h1 data-i18n="p_references_t"></h1><p data-i18n="p_references_s"></p></div>
+      <div id="list-references"></div>
+      <button class="btn add" data-add="references" data-i18n="add_ref"></button>
+    </section>
+
+    <section class="page" id="pg-templates">
+      <div class="page-head"><h1 data-i18n="p_templates_t"></h1><p data-i18n="p_templates_s"></p></div>
+      <div class="tpl-grid" id="tplGrid"></div>
+    </section>
+  </main>
+
+  <!-- ============ live preview -->
+  <aside class="preview" id="preview">
+    <div class="preview-head"><span data-i18n="preview"></span><small id="pageCount"></small></div>
+    <div class="preview-scroll" id="previewScroll"><div id="previewPages"></div></div>
+  </aside>
+</div>
+
+<button class="fab" id="fab" data-i18n="preview_btn"></button>
+
+<!-- crop dialog -->
+<div class="overlay" id="cropModal" hidden>
+  <div class="modal">
+    <h3 data-i18n="crop_title"></h3>
+    <p data-i18n="crop_hint"></p>
+    <div class="crop-stage" id="cropStage"><canvas id="cropCanvas" width="340" height="340"></canvas><svg class="mask" id="cropMask" viewBox="0 0 340 340"></svg></div>
+    <input class="zoom" type="range" id="cropZoom" min="1" max="4" step="0.01" value="1">
+    <div class="btns"><button class="btn" id="cropCancel" data-i18n="cancel"></button><button class="btn solid" id="cropOk" data-i18n="use_photo"></button></div>
+  </div>
+</div>
+
+<!-- generic confirm / message dialog -->
+<div class="overlay" id="dlg" hidden>
+  <div class="modal">
+    <p id="dlgText" style="color:var(--text);font-size:15px;margin:0"></p>
+    <div class="btns"><button class="btn" id="dlgNo"></button><button class="btn solid" id="dlgYes"></button></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div id="printRoot"></div>
+<input type="file" id="fileImage" accept="image/*" hidden>
+<input type="file" id="fileImport" accept=".cvs,.json,.docx" hidden>
+
+<script src="js/data.js"></script>
+<script src="js/render.js"></script>
+<script src="js/docx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
