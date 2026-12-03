@@ -20,6 +20,7 @@ const T = {
   f5_t: ['English & Norsk', 'Norsk og English'], f5_d: ['Write your CV in either language, with the app in your language too.', 'Skriv CV-en på begge språk, og bruk appen på ditt eget.'],
   f6_t: ['Private by design', 'Personvern først'], f6_d: ['No account, no server. Your data never leaves your device.', 'Ingen konto, ingen server. Dataene dine forlater aldri enheten din.'],
   tpl_t: ['Choose your look', 'Velg ditt uttrykk'], tpl_s: ['Real previews of the four templates.', 'Ekte forhåndsvisning av de fire malene.'],
+  built_by: ['Built by', 'Laget av'],
   pv_t: ['Your privacy', 'Personvern'],
   pv1: ['We do not collect any personal information. Everything you enter stays on your device.', 'Vi samler ikke inn personopplysninger. Alt du skriver inn blir værende på enheten din.'],
   pv2: ['No cookies, no analytics, no tracking and no third-party scripts.', 'Ingen informasjonskapsler, ingen analyse, ingen sporing og ingen tredjepartsskript.'],
