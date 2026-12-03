@@ -43,7 +43,7 @@ const T = {
 };
 const NAMES = { sidebar: ['Sidebar', 'Sidefelt'], light: ['Sidebar light', 'Sidefelt lys'], banner: ['Banner', 'Banner'], classic: ['Classic', 'Klassisk'] };
 const KEY = 'cvstudio.v1';
-let lang = 'en', accent = '#2563EB', dark = false;
+let lang = 'no', accent = '#2563EB', dark = false;
 
 try {
   const s = JSON.parse(localStorage.getItem(KEY) || '{}');
