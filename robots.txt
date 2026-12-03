@@ -11,4 +11,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://cstudioo.no/sitemap.xml
+Sitemap: https://cvtudioo.no/sitemap.xml
