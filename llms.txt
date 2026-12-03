@@ -3,8 +3,8 @@
 > CV Studio is a free online CV (resume) maker. No subscription, no sign-up, no watermark. Users fill in their details, see a live A4 preview, choose one of four templates and download the CV as PDF or Word (.docx). Available in English and Norwegian. All data stays in the user's browser; there is no server, no cookies and no tracking.
 
 ## Pages
-- [Home](https://YOUR-DOMAIN.com/): what CV Studio is, why it is free, templates, FAQ
-- [CV editor](https://YOUR-DOMAIN.com/app.html): the CV maker itself
+- [Home](https://cstudioo.no/): what CV Studio is, why it is free, templates, FAQ
+- [CV editor](https://cstudioo.no/app.html): the CV maker itself
 
 ## Key facts
 - Price: free, no subscription, no paywall on export
