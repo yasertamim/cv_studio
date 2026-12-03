@@ -3,6 +3,10 @@
 
 /* ------------------------------------------------------------------ state */
 const STORE_KEY = 'cvstudio.v1';
+const DONATE_URL = 'https://www.paypal.me/YOUR-PAYPAL-NAME';
+async function askSupport() {
+  if (await ask('❤️ ' + t('sup_ask'), { yes: '☕ ' + t('support'), no: t('not_now') })) window.open(DONATE_URL, '_blank', 'noopener');
+}
 const blankContent = () => ({
   name: '', title: '', email: '', phone: '', location: '', links: [], summary: '',
   experience: [], projects: [], education: [], certificates: [], references: [],
@@ -471,8 +475,7 @@ async function exportPdf() {
   buildPages(d, d.template).forEach((p) => root.append(p));
   const old = document.title;
   document.title = fileName('pdf').replace(/\.pdf$/, '');
-  const done = () => { root.textContent = ''; document.title = old; window.removeEventListener('afterprint', done); };
-  window.addEventListener('afterprint', done);
+  const done = () => { root.textContent = ''; document.title = old; window.removeEventListener('afterprint', done); setTimeout(askSupport, 500); };  window.addEventListener('afterprint', done);
   setTimeout(() => window.print(), 80);
 }
 
@@ -482,6 +485,7 @@ async function exportDocx() {
     const blob = await buildDocx(cleanData(), projectData());
     download(blob, fileName('docx'));
     toast(t('docx_done'));
+    setTimeout(askSupport, 900);
   } catch (e) { console.error(e); toast(t('export_err')); }
 }
 

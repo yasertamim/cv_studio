@@ -33,6 +33,9 @@ const UI = {
   import_cv: ['Import CV', 'Importer CV'],
   save_draft: ['Save draft', 'Lagre utkast'],
   new_cv: ['New CV', 'Ny CV'],
+  support: ['Support CV Studio', 'Støtt CV Studio'],
+  sup_ask: ['Your CV is ready! CV Studio is free for everyone. If it helped you, would you like to support it with a small donation?', 'CV-en din er klar! CV Studio er gratis for alle. Hvis den hjalp deg, vil du støtte den med en liten donasjon?'],
+  not_now: ['Not now', 'Ikke nå'],
   remove: ['Remove', 'Fjern'],
   preview_btn: ['Preview', 'Forhåndsvis'],
 
