@@ -94,3 +94,7 @@ document.querySelectorAll('#lang button').forEach((b) => { b.onclick = () => { l
 document.getElementById('yr').textContent = new Date().getFullYear();
 document.addEventListener('DOMContentLoaded', render);
 let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 200); });
+
+const topEl = document.getElementById('top'), burger = document.getElementById('burger');
+burger.onclick = () => { const o = topEl.classList.toggle('open'); burger.setAttribute('aria-expanded', o); burger.textContent = o ? '✕' : '☰'; };
+document.querySelectorAll('#topnav a').forEach((a) => a.addEventListener('click', () => { topEl.classList.remove('open'); burger.textContent = '☰'; }));
