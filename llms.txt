@@ -5,7 +5,7 @@
 ## Pages
 - [Home](https://cvstudioo.no/): what CV Studio is, why it is free, templates, FAQ
 - [CV editor](https://cvstudioo.no/app.html): the CV maker itself
-
+- [Guide: how to make a good CV (Norwegian)](https://cvstudioo.no/slik-lager-du-cv.html): what to include, order, length, photo, references, common mistakes
 ## Key facts
 - Price: free, no subscription, no paywall on export
 - Export formats: PDF (via browser print) and Word (.docx)
