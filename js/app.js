@@ -3,7 +3,7 @@
 
 /* ------------------------------------------------------------------ state */
 const STORE_KEY = 'cvstudio.v1';
-const DONATE_URL = 'https://www.paypal.me/YOUR-PAYPAL-NAME';
+const DONATE_URL = 'https://www.paypal.me/cvstudioo';
 async function askSupport() {
   if (await ask('❤️ ' + t('sup_ask'), { yes: '☕ ' + t('support'), no: t('not_now') })) window.open(DONATE_URL, '_blank', 'noopener');
 }
@@ -14,7 +14,7 @@ const blankContent = () => ({
   photo: null, photoOrig: null, photoShape: 'Circle',
 });
 const state = Object.assign(blankContent(), {
-  accent: ACCENTS[0], template: 'sidebar', cvLang: 'en', appLang: 'en', theme: 'light',
+  accent: ACCENTS[0], template: 'sidebar', cvLang: 'no', appLang: 'no', theme: 'light',
 });
 
 const $ = (s, r = document) => r.querySelector(s);
